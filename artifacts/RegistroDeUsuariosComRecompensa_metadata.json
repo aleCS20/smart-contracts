@@ -1,0 +1,153 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "carteira",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "valor",
+						"type": "uint256"
+					}
+				],
+				"name": "RecompensaEnviada",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "carteira",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "nome",
+						"type": "string"
+					}
+				],
+				"name": "UsuarioRegistrado",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_carteira",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_quantidade",
+						"type": "uint256"
+					}
+				],
+				"name": "recompensarUsuario",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_nome",
+						"type": "string"
+					}
+				],
+				"name": "registrarUsuario",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "usuarios",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "nome",
+						"type": "string"
+					},
+					{
+						"internalType": "bool",
+						"name": "registrado",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "saldo",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Projeto Final: Unidade 2 | Capítulo 2",
+			"kind": "dev",
+			"methods": {
+				"recompensarUsuario(address,uint256)": {
+					"details": "Distribui recompensas (Simulação de Token). O 'Gas' é consumido aqui para processar a alteração de estado."
+				},
+				"registrarUsuario(string)": {
+					"details": "Registra um novo pesquisador no sistema. Aplica validação de segurança para evitar duplicidade."
+				}
+			},
+			"title": "RegistroDeUsuariosComRecompensa",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"TokenDePesquisa.sol": "RegistroDeUsuariosComRecompensa"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"TokenDePesquisa.sol": {
+			"keccak256": "0x09bd4eb497755bfc5093ff49533e849374da2592065ae3d722e7d9572a1747da",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f6e69d2d3060bee41c983ddc676ab12e3c8341428e162350c0c10bec2fc0b308",
+				"dweb:/ipfs/QmUF7ULnmux1ASP465ws55z5arJpd5ZQKTWA15cjzhv3ta"
+			]
+		}
+	},
+	"version": 1
+}

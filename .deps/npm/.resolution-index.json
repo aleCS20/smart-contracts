@@ -1,0 +1,10 @@
+{
+  "TokenDePesquisa.sol": {
+    "__sources__": {
+      "TokenDePesquisa.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\n/**\r\n * @title RegistroDeUsuariosComRecompensa\r\n * @dev Projeto Final: Unidade 2 | Capítulo 2\r\n */\r\ncontract RegistroDeUsuariosComRecompensa {\r\n    \r\n    struct Usuario {\r\n        string nome;\r\n        bool registrado;\r\n        uint256 saldo;\r\n    }\r\n\r\n    mapping(address => Usuario) public usuarios;\r\n\r\n    // Eventos obrigatórios para monitoramento na EVM\r\n    event UsuarioRegistrado(address indexed carteira, string nome);\r\n    event RecompensaEnviada(address indexed carteira, uint256 valor);\r\n\r\n    /**\r\n     * @dev Registra um novo pesquisador no sistema.\r\n     * Aplica validação de segurança para evitar duplicidade.\r\n     */\r\n    function registrarUsuario(string memory _nome) public {\r\n        require(!usuarios[msg.sender].registrado, \"Usuario ja possui registro.\");\r\n        \r\n        usuarios[msg.sender] = Usuario(_nome, true, 0);\r\n        \r\n        emit UsuarioRegistrado(msg.sender, _nome);\r\n    }\r\n\r\n    /**\r\n     * @dev Distribui recompensas (Simulação de Token).\r\n     * O 'Gas' é consumido aqui para processar a alteração de estado.\r\n     */\r\n    function recompensarUsuario(address _carteira, uint256 _quantidade) public {\r\n        require(usuarios[_carteira].registrado, \"Carteira nao registrada.\");\r\n        \r\n        usuarios[_carteira].saldo += _quantidade;\r\n        \r\n        emit RecompensaEnviada(_carteira, _quantidade);\r\n    }\r\n}",
+        "file": "TokenDePesquisa.sol"
+      }
+    }
+  }
+}
